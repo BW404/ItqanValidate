@@ -1,0 +1,362 @@
+<?php
+$page_title = "Contact Us - Get Support and Information";
+$page_description = "Contact ItqanValidate for support, inquiries, or assistance with certificate validation services. We're here to help you succeed.";
+$root_path = "../";
+$css_path = "../assets/css/style.css";
+$js_path = "../assets/js/main.js";
+include '../includes/header.php';
+?>
+
+    <!-- Page Header -->
+    <section class="certificate-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
+                            <li class="breadcrumb-item active">Contact Us</li>
+                        </ol>
+                    </nav>
+                    
+                    <div class="text-center">
+                        <h1>Contact Us</h1>
+                        <p class="lead">We're here to help with all your certificate validation needs</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2>Get in Touch</h2>
+                    <p class="lead mb-4">Have questions about our services? Need help with certificate validation? Our team is ready to assist you.</p>
+                    
+                    <form id="contactForm" class="needs-validation" novalidate>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                <div class="invalid-feedback">
+                                    Please provide your first name.
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                <div class="invalid-feedback">
+                                    Please provide your last name.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                                <div class="invalid-feedback">
+                                    Please provide a valid email address.
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+61 XXX XXX XXX">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="organization" class="form-label">Organization/Company</label>
+                            <input type="text" class="form-control" id="organization" name="organization">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <select class="form-select" id="subject" name="subject" required>
+                                <option value="">Please select a subject...</option>
+                                <option value="general">General Inquiry</option>
+                                <option value="validation">Certificate Validation Support</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="business">Business Services</option>
+                                <option value="partnership">Partnership Opportunities</option>
+                                <option value="feedback">Feedback & Suggestions</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Please select a subject for your inquiry.
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" name="message" rows="6" 
+                                      placeholder="Please provide details about your inquiry..." required></textarea>
+                            <div class="invalid-feedback">
+                                Please provide a message.
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Subscribe to our newsletter for updates and industry insights
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </form>
+                    
+                    <div id="contactResult" class="mt-4"></div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Contact Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="contact-info">
+                                <div class="mb-4">
+                                    <h6><i class="fas fa-envelope text-primary me-2"></i>Email</h6>
+                                    <p class="mb-0">info@itqanvalidate.com.au</p>
+                                    <small class="text-muted">We respond within 24 hours</small>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <h6><i class="fas fa-phone text-primary me-2"></i>Phone</h6>
+                                    <p class="mb-0">+61 (0) 123 456 789</p>
+                                    <small class="text-muted">Mon - Fri: 9:00 AM - 5:00 PM (AEST)</small>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <h6><i class="fas fa-map-marker-alt text-primary me-2"></i>Address</h6>
+                                    <p class="mb-0">
+                                        Level 1, Suite 123<br>
+                                        Collins Street<br>
+                                        Melbourne, VIC 3000<br>
+                                        Australia
+                                    </p>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <h6><i class="fas fa-clock text-primary me-2"></i>Business Hours</h6>
+                                    <p class="mb-0">
+                                        Monday - Friday: 9:00 AM - 5:00 PM<br>
+                                        Saturday - Sunday: Closed
+                                    </p>
+                                    <small class="text-muted">Australian Eastern Standard Time</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card mt-4">
+                        <div class="card-body">
+                            <h6><i class="fas fa-question-circle me-2"></i>Quick Help</h6>
+                            <p class="mb-3">Need immediate assistance? Check out these resources:</p>
+                            <div class="d-grid gap-2">
+                                <a href="validate.php" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-certificate me-1"></i>Validate Certificate
+                                </a>
+                                <a href="all-certificates.php" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-list me-1"></i>Browse Certificates
+                                </a>
+                                <a href="services.php" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-cog me-1"></i>Our Services
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Categories -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>How Can We Help?</h2>
+                <p class="lead">Choose the support category that best matches your needs</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="service-icon mx-auto mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <h5>Validation Support</h5>
+                            <p>Having trouble validating a certificate? We can help you through the process step by step.</p>
+                            <ul class="list-unstyled text-start">
+                                <li><i class="fas fa-check text-success me-2"></i>Certificate not found</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Technical difficulties</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Report questions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="service-icon mx-auto mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h5>Business Solutions</h5>
+                            <p>Looking for enterprise validation solutions? Let's discuss how we can support your organization.</p>
+                            <ul class="list-unstyled text-start">
+                                <li><i class="fas fa-check text-success me-2"></i>Bulk validation</li>
+                                <li><i class="fas fa-check text-success me-2"></i>API integration</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Custom solutions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="service-icon mx-auto mb-3" style="width: 60px; height: 60px;">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h5>Partnerships</h5>
+                            <p>Interested in partnering with us? We'd love to explore opportunities for mutual growth.</p>
+                            <ul class="list-unstyled text-start">
+                                <li><i class="fas fa-check text-success me-2"></i>Training providers</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Educational institutions</li>
+                                <li><i class="fas fa-check text-success me-2"></i>Technology partners</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Frequently Asked Questions</h2>
+                <p class="lead">Find quick answers to common questions</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="accordion" id="contactFAQ">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                                    How quickly do you respond to inquiries?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#contactFAQ">
+                                <div class="accordion-body">
+                                    We aim to respond to all inquiries within 24 hours during business days. For urgent validation issues, we typically respond within 2-4 hours. Enterprise clients with support agreements receive priority response within 1 hour.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                                    What information should I include in my support request?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#contactFAQ">
+                                <div class="accordion-body">
+                                    Please include: certificate number (if applicable), student name, qualification type, any error messages you're receiving, and a detailed description of the issue. Screenshots can also be very helpful for technical problems.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                                    Do you offer phone support?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#contactFAQ">
+                                <div class="accordion-body">
+                                    Yes, phone support is available during business hours (9 AM - 5 PM AEST, Monday to Friday). For immediate assistance outside business hours, please email us and we'll respond as quickly as possible.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faq4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                                    Can you help with certificates from other countries?
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#contactFAQ">
+                                <div class="accordion-body">
+                                    Currently, our validation service focuses on Australian qualifications from recognized training providers. However, we're exploring partnerships to expand our coverage. Contact us to discuss your specific requirements.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section (Placeholder) -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2>Visit Our Office</h2>
+                <p class="lead">Located in the heart of Melbourne's business district</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card">
+                        <div class="card-body p-0">
+                            <!-- Placeholder for map - you can integrate Google Maps or similar -->
+                            <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 300px;">
+                                <div class="text-center text-white">
+                                    <i class="fas fa-map-marker-alt fa-3x mb-3"></i>
+                                    <h5>Level 1, Suite 123, Collins Street</h5>
+                                    <p>Melbourne, VIC 3000, Australia</p>
+                                    <a href="https://maps.google.com" target="_blank" class="btn btn-light">
+                                        <i class="fas fa-external-link-alt me-2"></i>View on Google Maps
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h3><i class="fas fa-comments me-2"></i>Still Have Questions?</h3>
+                    <p class="mb-0">Our team is here to help. Don't hesitate to reach out for any assistance you need.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="mailto:info@itqanvalidate.com.au" class="btn btn-light btn-lg">
+                        <i class="fas fa-envelope me-2"></i>Send Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<?php include '../includes/footer.php'; ?>
