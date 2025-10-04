@@ -39,7 +39,7 @@
                     <h5>Contact Info</h5>
                     <ul class="list-unstyled">
                         <li><i class="fas fa-map-marker-alt me-2"></i>Australia</li>
-                        <li><i class="fas fa-phone me-2"></i>+61 (0) 123 456 789</li>
+                        <li><i class="fas fa-phone me-2"></i><a href="tel:+61430216070" class="text-decoration-none text-light">+61 430 216 070</a></li>
                         <li><i class="fas fa-envelope me-2"></i>info@itqanvalidate.com.au</li>
                         <li><i class="fas fa-clock me-2"></i>Mon - Fri: 9:00 AM - 5:00 PM</li>
                     </ul>

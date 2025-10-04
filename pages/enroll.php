@@ -70,7 +70,7 @@ include '../includes/header.php';
                                             <i class="fas fa-phone me-1"></i>Phone Number *
                                         </label>
                                         <input type="tel" class="form-control form-control-lg" id="phone" name="phone" 
-                                               placeholder="+61 XXX XXX XXX" required>
+                                               placeholder="+61 430 216 070" required>
                                         <div class="invalid-feedback">
                                             Please provide your phone number.
                                         </div>

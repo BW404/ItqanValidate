@@ -67,7 +67,7 @@ include '../includes/header.php';
                                 <label for="phone" class="form-label">
                                     <i class="fas fa-phone me-1"></i>Phone Number *
                                 </label>
-                                <input type="tel" class="form-control form-control-lg" id="phone" name="phone" placeholder="+61 XXX XXX XXX" required>
+                                <input type="tel" class="form-control form-control-lg" id="phone" name="phone" placeholder="+61 430 216 070" required>
                                 <div class="invalid-feedback">
                                     Please provide your phone number.
                                 </div>
@@ -158,7 +158,7 @@ include '../includes/header.php';
                                 
                                 <div class="mb-4">
                                     <h6><i class="fas fa-phone text-primary me-2"></i>Phone</h6>
-                                    <p class="mb-0">+61 (0) 123 456 789</p>
+                                    <p class="mb-0"><a href="tel:+61430216070" class="text-decoration-none">+61 430 216 070</a></p>
                                     <small class="text-muted">Mon - Fri: 9:00 AM - 5:00 PM (AEST)</small>
                                 </div>
                                 
@@ -376,8 +376,11 @@ include '../includes/header.php';
                     <p class="mb-0">Our team is here to help. Don't hesitate to reach out for any assistance you need.</p>
                 </div>
                 <div class="col-lg-4 text-lg-end">
-                    <a href="mailto:info@itqanvalidate.com.au" class="btn btn-light btn-lg">
-                        <i class="fas fa-envelope me-2"></i>Send Email
+                    <a href="tel:+61430216070" class="btn btn-light btn-lg me-2">
+                        <i class="fas fa-phone me-2"></i>Call Now
+                    </a>
+                    <a href="mailto:info@itqanvalidate.com.au" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-envelope me-2"></i>Email
                     </a>
                 </div>
             </div>

@@ -536,7 +536,7 @@ include '../includes/header.php';
                                 <label for="phone" class="form-label">
                                     <i class="fas fa-phone me-1"></i>Phone Number *
                                 </label>
-                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+61 XXX XXX XXX" required>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+61 430 216 070" required>
                                 <div class="invalid-feedback">Please provide your phone number.</div>
                             </div>
                         </div>
