@@ -1,6 +1,6 @@
 <?php
-$page_title = "Enroll Now - Start Your Professional Certification";
-$page_description = "Enroll in professional certificate programs with ItqanValidate. Get recognized qualifications across multiple industries.";
+$page_title = "Request Certificate Information - Professional Qualifications";
+$page_description = "Request detailed information about professional certificate programs with ItqanValidate. Get recognized qualifications across multiple industries.";
 $root_path = "../";
 $css_path = "../assets/css/style.css";
 $js_path = "../assets/js/main.js";
@@ -20,8 +20,8 @@ include '../includes/header.php';
                     </nav>
                     
                     <div class="text-center">
-                        <h1><i class="fas fa-graduation-cap me-3"></i>Start Your Certification Journey</h1>
-                        <p class="lead">Get recognized professional qualifications to advance your career</p>
+                        <h1><i class="fas fa-certificate me-3"></i>Request Certificate Information</h1>
+                        <p class="lead">Get detailed information about our professional qualifications</p>
                     </div>
                 </div>
             </div>
@@ -35,34 +35,22 @@ include '../includes/header.php';
                 <div class="col-lg-8">
                     <div class="card shadow-lg">
                         <div class="card-header bg-primary text-white">
-                            <h3 class="mb-0"><i class="fas fa-user-graduate me-2"></i>Enrollment Application</h3>
+                            <h3 class="mb-0"><i class="fas fa-certificate me-2"></i>Certificate Request Form</h3>
                         </div>
                         <div class="card-body p-4">
                             <div class="alert alert-info">
                                 <i class="fas fa-info-circle me-2"></i>
-                                <strong>Ready to get certified?</strong> Complete the form below to receive detailed information about your chosen qualification, including course structure, assessment methods, and enrollment options.
+                                <strong>Interested in a certificate?</strong> Complete the form below and our team will contact you with detailed information about your chosen qualification, including course structure, assessment methods, and enrollment options.
                             </div>
                             
                             <form id="enrollmentForm" class="needs-validation" novalidate>
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="firstName" class="form-label">
-                                            <i class="fas fa-user me-1"></i>First Name *
-                                        </label>
-                                        <input type="text" class="form-control form-control-lg" id="firstName" name="firstName" required>
-                                        <div class="invalid-feedback">
-                                            Please provide your first name.
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="col-md-6 mb-3">
-                                        <label for="lastName" class="form-label">
-                                            <i class="fas fa-user me-1"></i>Last Name *
-                                        </label>
-                                        <input type="text" class="form-control form-control-lg" id="lastName" name="lastName" required>
-                                        <div class="invalid-feedback">
-                                            Please provide your last name.
-                                        </div>
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label">
+                                        <i class="fas fa-user me-1"></i>Full Name *
+                                    </label>
+                                    <input type="text" class="form-control form-control-lg" id="fullName" name="fullName" required>
+                                    <div class="invalid-feedback">
+                                        Please provide your full name.
                                     </div>
                                 </div>
                                 
@@ -90,11 +78,11 @@ include '../includes/header.php';
                                 </div>
                                 
                                 <div class="mb-3">
-                                    <label for="qualification" class="form-label">
-                                        <i class="fas fa-graduation-cap me-1"></i>Select Qualification *
+                                    <label for="certificate" class="form-label">
+                                        <i class="fas fa-certificate me-1"></i>Certificate *
                                     </label>
-                                    <select class="form-select form-select-lg" id="qualification" name="qualification" required>
-                                        <option value="">Choose your qualification...</option>
+                                    <select class="form-select form-select-lg" id="certificate" name="certificate" required>
+                                        <option value="">Select certificate type...</option>
                                         <optgroup label="Community & Health Services">
                                             <option value="CHC33021">CHC33021 - Certificate III in Individual Support</option>
                                             <option value="CHC43015">CHC43015 - Certificate IV in Ageing Support</option>
@@ -126,70 +114,24 @@ include '../includes/header.php';
                                         </optgroup>
                                     </select>
                                     <div class="invalid-feedback">
-                                        Please select your desired qualification.
+                                        Please select the certificate you're interested in.
                                     </div>
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <label for="studyMode" class="form-label">
-                                        <i class="fas fa-calendar me-1"></i>Preferred Study Mode *
-                                    </label>
-                                    <select class="form-select form-select-lg" id="studyMode" name="studyMode" required>
-                                        <option value="">Select study mode...</option>
-                                        <option value="online">Online Learning</option>
-                                        <option value="face-to-face">Face-to-Face Classes</option>
-                                        <option value="blended">Blended Learning (Online + Face-to-Face)</option>
-                                        <option value="self-paced">Self-Paced Study</option>
-                                    </select>
-                                    <div class="invalid-feedback">
-                                        Please select your preferred study mode.
-                                    </div>
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <label for="experience" class="form-label">
-                                        <i class="fas fa-briefcase me-1"></i>Relevant Work Experience
-                                    </label>
-                                    <select class="form-select form-select-lg" id="experience" name="experience">
-                                        <option value="">Select your experience level...</option>
-                                        <option value="none">No experience</option>
-                                        <option value="0-1">Less than 1 year</option>
-                                        <option value="1-3">1-3 years</option>
-                                        <option value="3-5">3-5 years</option>
-                                        <option value="5+">5+ years</option>
-                                    </select>
                                 </div>
                                 
                                 <div class="mb-3">
                                     <label for="message" class="form-label">
-                                        <i class="fas fa-comment me-1"></i>Additional Information
+                                        <i class="fas fa-comment me-1"></i>Message *
                                     </label>
                                     <textarea class="form-control" id="message" name="message" rows="4" 
-                                              placeholder="Tell us about your goals, any specific requirements, or questions you have..."></textarea>
-                                </div>
-                                
-                                <div class="mb-4">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="agreeTerms" name="agreeTerms" required>
-                                        <label class="form-check-label" for="agreeTerms">
-                                            I agree to the <a href="terms.php" target="_blank">Terms of Service</a> and <a href="privacy.php" target="_blank">Privacy Policy</a> *
-                                        </label>
-                                        <div class="invalid-feedback">
-                                            You must agree to the terms and conditions.
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="marketing" name="marketing">
-                                        <label class="form-check-label" for="marketing">
-                                            I would like to receive updates about courses, industry news, and special offers
-                                        </label>
+                                              placeholder="Please provide details about your certificate request, including any specific requirements, timeline, or questions you have..." required></textarea>
+                                    <div class="invalid-feedback">
+                                        Please provide a message about your certificate request.
                                     </div>
                                 </div>
                                 
                                 <div class="text-center">
                                     <button type="submit" class="btn btn-primary btn-lg px-5">
-                                        <i class="fas fa-paper-plane me-2"></i>Submit Application
+                                        <i class="fas fa-paper-plane me-2"></i>Submit Request
                                     </button>
                                 </div>
                             </form>
@@ -312,21 +254,22 @@ include '../includes/header.php';
                 }
                 
                 const formData = new FormData(form);
-                const firstName = formData.get('firstName');
-                const qualification = formData.get('qualification');
+                const fullName = formData.get('fullName');
+                const certificateSelect = document.getElementById('certificate');
+                const certificateName = certificateSelect.options[certificateSelect.selectedIndex].text || 'your selected certificate';
                 
                 resultDiv.innerHTML = `
                     <div class="alert alert-success fade-in">
-                        <h5><i class="fas fa-check-circle me-2"></i>Application Received Successfully!</h5>
-                        <p><strong>Thank you ${firstName}!</strong> We've received your enrollment application for ${qualification}.</p>
-                        <p>Our education team will contact you within 24 hours to discuss:</p>
+                        <h5><i class="fas fa-check-circle me-2"></i>Certificate Request Submitted Successfully!</h5>
+                        <p><strong>Thank you ${fullName}!</strong> We've received your certificate request for ${certificateName}.</p>
+                        <p>Our team will contact you within 24 hours to discuss:</p>
                         <ul class="mb-3">
                             <li>Course details and structure</li>
                             <li>Assessment requirements</li>
-                            <li>Payment options and funding</li>
-                            <li>Start dates and scheduling</li>
+                            <li>Enrollment process and requirements</li>
+                            <li>Available start dates and study options</li>
                         </ul>
-                        <p><strong>Next Steps:</strong> Check your email for a confirmation message with detailed course information.</p>
+                        <p><strong>Next Steps:</strong> Check your email for a confirmation message with detailed information about your chosen qualification.</p>
                     </div>
                 `;
                 

@@ -1,6 +1,6 @@
 <?php
-$page_title = "Contact Us - Get Support and Information";
-$page_description = "Contact ItqanValidate for support, inquiries, or assistance with certificate validation services. We're here to help you succeed.";
+$page_title = "Certificate Request - Start Your Professional Journey";
+$page_description = "Request information about professional certificate programs with ItqanValidate. Get recognized qualifications to advance your career.";
 $root_path = "../";
 $css_path = "../assets/css/style.css";
 $js_path = "../assets/js/main.js";
@@ -15,13 +15,13 @@ include '../includes/header.php';
                     <nav aria-label="breadcrumb">
                         <ol class="breadcrumb">
                             <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
-                            <li class="breadcrumb-item active">Contact Us</li>
+                            <li class="breadcrumb-item active">Certificate Request</li>
                         </ol>
                     </nav>
                     
                     <div class="text-center">
-                        <h1>Contact Us</h1>
-                        <p class="lead">We're here to help with all your certificate validation needs</p>
+                        <h1><i class="fas fa-graduation-cap me-3"></i>Request Your Certificate</h1>
+                        <p class="lead">Take the next step in your professional development</p>
                     </div>
                 </div>
             </div>
@@ -33,71 +33,96 @@ include '../includes/header.php';
         <div class="container">
             <div class="row">
                 <div class="col-lg-8">
-                    <h2>Get in Touch</h2>
-                    <p class="lead mb-4">Have questions about our services? Need help with certificate validation? Our team is ready to assist you.</p>
+                    <h2><i class="fas fa-certificate me-2"></i>Certificate Request</h2>
+                    <p class="lead mb-4">Ready to advance your career? Request information about our professional certificate programs and start your journey to success.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>What happens next?</strong> After submitting this form, our admissions team will contact you within 24 hours to discuss your requirements, provide course details, and guide you through the enrollment process.
+                    </div>
                     
                     <form id="contactForm" class="needs-validation" novalidate>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="firstName" class="form-label">First Name *</label>
-                                <input type="text" class="form-control" id="firstName" name="firstName" required>
-                                <div class="invalid-feedback">
-                                    Please provide your first name.
-                                </div>
-                            </div>
-                            
-                            <div class="col-md-6 mb-3">
-                                <label for="lastName" class="form-label">Last Name *</label>
-                                <input type="text" class="form-control" id="lastName" name="lastName" required>
-                                <div class="invalid-feedback">
-                                    Please provide your last name.
-                                </div>
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">
+                                <i class="fas fa-user me-1"></i>Full Name *
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="fullName" name="fullName" required>
+                            <div class="invalid-feedback">
+                                Please provide your full name.
                             </div>
                         </div>
                         
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="email" class="form-label">Email Address *</label>
-                                <input type="email" class="form-control" id="email" name="email" required>
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-1"></i>Email Address *
+                                </label>
+                                <input type="email" class="form-control form-control-lg" id="email" name="email" required>
                                 <div class="invalid-feedback">
                                     Please provide a valid email address.
                                 </div>
                             </div>
                             
                             <div class="col-md-6 mb-3">
-                                <label for="phone" class="form-label">Phone Number</label>
-                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+61 XXX XXX XXX">
+                                <label for="phone" class="form-label">
+                                    <i class="fas fa-phone me-1"></i>Phone Number *
+                                </label>
+                                <input type="tel" class="form-control form-control-lg" id="phone" name="phone" placeholder="+61 XXX XXX XXX" required>
+                                <div class="invalid-feedback">
+                                    Please provide your phone number.
+                                </div>
                             </div>
                         </div>
                         
                         <div class="mb-3">
-                            <label for="organization" class="form-label">Organization/Company</label>
-                            <input type="text" class="form-control" id="organization" name="organization">
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="subject" class="form-label">Subject *</label>
-                            <select class="form-select" id="subject" name="subject" required>
-                                <option value="">Please select a subject...</option>
-                                <option value="general">General Inquiry</option>
-                                <option value="validation">Certificate Validation Support</option>
-                                <option value="technical">Technical Support</option>
-                                <option value="business">Business Services</option>
-                                <option value="partnership">Partnership Opportunities</option>
-                                <option value="feedback">Feedback & Suggestions</option>
-                                <option value="other">Other</option>
+                            <label for="certificateType" class="form-label">
+                                <i class="fas fa-certificate me-1"></i>Certificate Type *
+                            </label>
+                            <select class="form-select form-select-lg" id="certificateType" name="certificateType" required>
+                                <option value="">Select certificate type...</option>
+                                <optgroup label="Community & Health Services">
+                                    <option value="CHC33021">CHC33021 - Certificate III in Individual Support</option>
+                                    <option value="CHC43015">CHC43015 - Certificate IV in Ageing Support</option>
+                                    <option value="CHC43121">CHC43121 - Certificate IV in Disability Support</option>
+                                    <option value="CHC30121">CHC30121 - Certificate III in Early Childhood Education and Care</option>
+                                    <option value="CHC52021">CHC52021 - Diploma of Community Services</option>
+                                    <option value="CHC43115">CHC43115 - Certificate IV in Disability</option>
+                                    <option value="CHC43315">CHC43315 - Certificate IV in Mental Health</option>
+                                    <option value="CHC51015">CHC51015 - Diploma of Counselling</option>
+                                </optgroup>
+                                <optgroup label="Workplace Safety">
+                                    <option value="BSB41419">BSB41419 - Certificate IV in Work Health and Safety</option>
+                                </optgroup>
+                                <optgroup label="Hospitality & Cookery">
+                                    <option value="SIT20316">SIT20316 - Certificate II in Hospitality</option>
+                                    <option value="SIT20322">SIT20322 - Certificate II in Hospitality</option>
+                                    <option value="SIT30816">SIT30816 - Certificate III in Commercial Cookery</option>
+                                    <option value="SIT30821">SIT30821 - Certificate III in Commercial Cookery</option>
+                                    <option value="SIT40516">SIT40516 - Certificate IV in Commercial Cookery</option>
+                                    <option value="SIT40521">SIT40521 - Certificate IV in Kitchen Management</option>
+                                    <option value="SIT50416">SIT50416 - Diploma of Hospitality Management</option>
+                                </optgroup>
+                                <optgroup label="Business & Management">
+                                    <option value="BSB50120">BSB50120 - Diploma of Business</option>
+                                    <option value="BSB60420">BSB60420 - Advanced Diploma of Leadership and Management</option>
+                                </optgroup>
+                                <optgroup label="Construction & Trades">
+                                    <option value="CPC40120">CPC40120 - Certificate IV in Building and Construction</option>
+                                </optgroup>
                             </select>
                             <div class="invalid-feedback">
-                                Please select a subject for your inquiry.
+                                Please select the certificate type you're requesting.
                             </div>
                         </div>
                         
                         <div class="mb-3">
-                            <label for="message" class="form-label">Message *</label>
-                            <textarea class="form-control" id="message" name="message" rows="6" 
-                                      placeholder="Please provide details about your inquiry..." required></textarea>
+                            <label for="message" class="form-label">
+                                <i class="fas fa-comment me-1"></i>Message *
+                            </label>
+                            <textarea class="form-control" id="message" name="message" rows="5" 
+                                      placeholder="Tell us about your goals, timeline, any specific requirements, or questions you have about the certificate..." required></textarea>
                             <div class="invalid-feedback">
-                                Please provide a message.
+                                Please provide a message about your certificate request.
                             </div>
                         </div>
                         
@@ -110,8 +135,8 @@ include '../includes/header.php';
                             </div>
                         </div>
                         
-                        <button type="submit" class="btn btn-primary btn-lg">
-                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        <button type="submit" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-graduation-cap me-2"></i>Request Certificate Information
                         </button>
                     </form>
                     

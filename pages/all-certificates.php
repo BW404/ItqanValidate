@@ -448,9 +448,11 @@ include '../includes/header.php';
                     const certificateCode = this.getAttribute('data-code');
                     const certificateTitle = this.getAttribute('data-title');
                     
-                    // Set the selected certificate in the modal
-                    document.getElementById('selectedCertificate').value = certificateTitle;
-                    document.getElementById('certificateCode').value = certificateCode;
+                    // Set the selected certificate in the dropdown
+                    const certificateSelect = document.getElementById('certificate');
+                    if (certificateSelect) {
+                        certificateSelect.value = certificateCode;
+                    }
                     
                     // Show the modal
                     const enrollmentModal = new bootstrap.Modal(document.getElementById('enrollmentModal'));
@@ -488,8 +490,12 @@ include '../includes/header.php';
                     submitBtn.innerHTML = originalText;
                     submitBtn.disabled = false;
                     
+                    // Get certificate name for success message
+                    const certificateSelect = document.getElementById('certificate');
+                    const certificateName = certificateSelect.options[certificateSelect.selectedIndex].text || 'your selected certificate';
+                    
                     // Show success message
-                    alert(`Thank you! Your enrollment inquiry for ${enrollmentData.selectedCertificate} has been submitted. We'll contact you within 24 hours.`);
+                    alert(`Thank you! Your certificate request for ${certificateName} has been submitted. Our team will contact you within 24 hours to discuss your requirements and provide detailed information about the qualification.`);
                     
                     // Close modal and reset form
                     bootstrap.Modal.getInstance(document.getElementById('enrollmentModal')).hide();
@@ -505,98 +511,89 @@ include '../includes/header.php';
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title" id="enrollmentModalLabel">Enroll in Certificate</h5>
+                    <h5 class="modal-title" id="enrollmentModalLabel">Request Certificate Information</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <form id="quickEnrollmentForm" novalidate>
-                        <div class="row">
-                            <div class="col-md-6 mb-3">
-                                <label for="firstName" class="form-label">First Name</label>
-                                <input type="text" class="form-control" id="firstName" name="firstName" required>
-                                <div class="invalid-feedback">Please provide your first name.</div>
-                            </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="lastName" class="form-label">Last Name</label>
-                                <input type="text" class="form-control" id="lastName" name="lastName" required>
-                                <div class="invalid-feedback">Please provide your last name.</div>
-                            </div>
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">
+                                <i class="fas fa-user me-1"></i>Full Name *
+                            </label>
+                            <input type="text" class="form-control" id="fullName" name="fullName" required>
+                            <div class="invalid-feedback">Please provide your full name.</div>
                         </div>
                         
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                <label for="email" class="form-label">Email Address</label>
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-1"></i>Email Address *
+                                </label>
                                 <input type="email" class="form-control" id="email" name="email" required>
                                 <div class="invalid-feedback">Please provide a valid email address.</div>
                             </div>
                             <div class="col-md-6 mb-3">
-                                <label for="phone" class="form-label">Phone Number</label>
-                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                                <label for="phone" class="form-label">
+                                    <i class="fas fa-phone me-1"></i>Phone Number *
+                                </label>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+61 XXX XXX XXX" required>
                                 <div class="invalid-feedback">Please provide your phone number.</div>
                             </div>
                         </div>
                         
                         <div class="mb-3">
-                            <label for="selectedCertificate" class="form-label">Selected Certificate</label>
-                            <input type="text" class="form-control" id="selectedCertificate" name="selectedCertificate" readonly>
-                            <input type="hidden" id="certificateCode" name="certificateCode">
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="studyMode" class="form-label">Preferred Study Mode</label>
-                            <select class="form-select" id="studyMode" name="studyMode" required>
-                                <option value="">Select study mode</option>
-                                <option value="online">Online Learning</option>
-                                <option value="blended">Blended Learning</option>
-                                <option value="face-to-face">Face-to-Face</option>
-                                <option value="workplace">Workplace Training</option>
-                            </select>
-                            <div class="invalid-feedback">Please select your preferred study mode.</div>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="experience" class="form-label">Relevant Experience</label>
-                            <select class="form-select" id="experience" name="experience" required>
-                                <option value="">Select your experience level</option>
-                                <option value="none">No experience</option>
-                                <option value="some">Some experience (less than 2 years)</option>
-                                <option value="experienced">Experienced (2-5 years)</option>
-                                <option value="highly-experienced">Highly experienced (5+ years)</option>
-                            </select>
-                            <div class="invalid-feedback">Please select your experience level.</div>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="startDate" class="form-label">Preferred Start Date</label>
-                            <select class="form-select" id="startDate" name="startDate" required>
-                                <option value="">Select preferred start date</option>
-                                <option value="asap">As soon as possible</option>
-                                <option value="next-month">Next month</option>
-                                <option value="2-3-months">In 2-3 months</option>
-                                <option value="flexible">Flexible</option>
-                            </select>
-                            <div class="invalid-feedback">Please select your preferred start date.</div>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="additionalInfo" class="form-label">Additional Information (Optional)</label>
-                            <textarea class="form-control" id="additionalInfo" name="additionalInfo" rows="3" 
-                                placeholder="Any additional questions or information you'd like to share..."></textarea>
-                        </div>
-                        
-                        <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" id="agreeTerms" name="agreeTerms" required>
-                            <label class="form-check-label" for="agreeTerms">
-                                I agree to the <a href="terms.php" target="_blank">Terms of Service</a> and <a href="privacy.php" target="_blank">Privacy Policy</a>
+                            <label for="certificate" class="form-label">
+                                <i class="fas fa-certificate me-1"></i>Certificate *
                             </label>
-                            <div class="invalid-feedback">You must agree to the terms to proceed.</div>
+                            <select class="form-select" id="certificate" name="certificate" required>
+                                <option value="">Select certificate type...</option>
+                                <optgroup label="Community & Health Services">
+                                    <option value="CHC33021">CHC33021 - Certificate III in Individual Support</option>
+                                    <option value="CHC43015">CHC43015 - Certificate IV in Ageing Support</option>
+                                    <option value="CHC43121">CHC43121 - Certificate IV in Disability Support</option>
+                                    <option value="CHC30121">CHC30121 - Certificate III in Early Childhood Education and Care</option>
+                                    <option value="CHC52021">CHC52021 - Diploma of Community Services</option>
+                                    <option value="CHC43115">CHC43115 - Certificate IV in Disability</option>
+                                    <option value="CHC43315">CHC43315 - Certificate IV in Mental Health</option>
+                                    <option value="CHC51015">CHC51015 - Diploma of Counselling</option>
+                                </optgroup>
+                                <optgroup label="Workplace Safety">
+                                    <option value="BSB41419">BSB41419 - Certificate IV in Work Health and Safety</option>
+                                </optgroup>
+                                <optgroup label="Hospitality & Cookery">
+                                    <option value="SIT20316">SIT20316 - Certificate II in Hospitality</option>
+                                    <option value="SIT20322">SIT20322 - Certificate II in Hospitality</option>
+                                    <option value="SIT30816">SIT30816 - Certificate III in Commercial Cookery</option>
+                                    <option value="SIT30821">SIT30821 - Certificate III in Commercial Cookery</option>
+                                    <option value="SIT40516">SIT40516 - Certificate IV in Commercial Cookery</option>
+                                    <option value="SIT40521">SIT40521 - Certificate IV in Kitchen Management</option>
+                                    <option value="SIT50416">SIT50416 - Diploma of Hospitality Management</option>
+                                </optgroup>
+                                <optgroup label="Business & Management">
+                                    <option value="BSB50120">BSB50120 - Diploma of Business</option>
+                                    <option value="BSB60420">BSB60420 - Advanced Diploma of Leadership and Management</option>
+                                </optgroup>
+                                <optgroup label="Construction & Trades">
+                                    <option value="CPC40120">CPC40120 - Certificate IV in Building and Construction</option>
+                                </optgroup>
+                            </select>
+                            <div class="invalid-feedback">Please select the certificate you're interested in.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">
+                                <i class="fas fa-comment me-1"></i>Message *
+                            </label>
+                            <textarea class="form-control" id="message" name="message" rows="4" 
+                                placeholder="Please provide details about your certificate request, including any specific requirements, timeline, or questions you have..." required></textarea>
+                            <div class="invalid-feedback">Please provide a message about your certificate request.</div>
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                     <button type="submit" form="quickEnrollmentForm" class="btn btn-primary">
-                        <i class="fas fa-paper-plane me-2"></i>Submit Enrollment
+                        <i class="fas fa-paper-plane me-2"></i>Submit Request
                     </button>
                 </div>
             </div>

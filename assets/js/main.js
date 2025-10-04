@@ -173,7 +173,7 @@ function validateCertificate() {
     }, 2000);
 }
 
-// Contact Form Submission
+// Certificate Request Form Submission
 function submitContactForm() {
     const form = document.getElementById('contactForm');
     const resultDiv = document.getElementById('contactResult');
@@ -181,11 +181,12 @@ function submitContactForm() {
     if (!form || !resultDiv) return;
     
     const formData = new FormData(form);
+    const certificateType = document.getElementById('certificateType')?.value || 'the requested certificate';
     
     // Show loading state
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalText = submitBtn.innerHTML;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Sending...';
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing Request...';
     submitBtn.disabled = true;
     
     // Simulate form submission
@@ -193,15 +194,27 @@ function submitContactForm() {
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
         
-        resultDiv.innerHTML = `
+        const successMessage = `
             <div class="alert alert-success fade-in">
-                <i class="fas fa-check-circle me-2"></i>
-                Thank you for your message! We'll get back to you within 24 hours.
+                <i class="fas fa-certificate me-2"></i>
+                <strong>Certificate Request Submitted Successfully!</strong><br>
+                Thank you for your interest in <strong>${certificateType}</strong>. Our admissions team will contact you within 24 hours to discuss your requirements, provide course details, and guide you through the enrollment process.
+                <hr class="my-2">
+                <small class="d-block">
+                    <i class="fas fa-info-circle me-1"></i>
+                    You'll receive an email confirmation shortly with next steps and important information about your chosen qualification.
+                </small>
             </div>
         `;
         
+        resultDiv.innerHTML = successMessage;
+        
+        // Reset form
         form.reset();
         form.classList.remove('was-validated');
+        
+        // Scroll to success message
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 2000);
 }
 

@@ -175,45 +175,108 @@ body {
 /* Certificate Categories */
 .categories-section {
     padding: 80px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    position: relative;
+}
+
+.categories-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--primary-orange) 50%, transparent 100%);
+}
+
+.categories-section .section-title h2 {
+    position: relative;
+    display: inline-block;
+}
+
+.categories-section .section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-orange), var(--secondary-orange));
+    border-radius: 2px;
 }
 
 .category-card {
     background: var(--white);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+    border: none;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
     transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-orange), var(--secondary-orange));
 }
 
 .category-card:hover {
-    border-color: var(--primary-orange);
-    box-shadow: 0 5px 15px rgba(255, 107, 53, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 107, 53, 0.15);
 }
 
 .category-title {
-    color: var(--primary-orange);
-    font-size: 1.25rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
+    color: var(--text-dark);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
     display: flex;
     align-items: center;
+    position: relative;
 }
 
 .category-title i {
-    margin-right: 10px;
+    background: linear-gradient(135deg, var(--primary-orange), var(--secondary-orange));
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
 }
 
 .certificate-list {
     list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 .certificate-list li {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--light-gray);
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     display: flex;
-    justify-content: between;
+    justify-content: space-between;
     align-items: center;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.certificate-list li:hover {
+    background: rgba(255, 107, 53, 0.03);
+    padding-left: 1rem;
+    border-radius: 8px;
 }
 
 .certificate-list li:last-child {
@@ -224,18 +287,94 @@ body {
     color: var(--text-dark);
     text-decoration: none;
     flex-grow: 1;
-    transition: color 0.3s ease;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    position: relative;
 }
 
 .certificate-link:hover {
     color: var(--primary-orange);
     text-decoration: none;
+    transform: translateX(5px);
+}
+
+.certificate-link.text-primary {
+    color: var(--primary-orange) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.certificate-link.text-primary:hover {
+    transform: translateX(10px);
 }
 
 .certificate-code {
-    color: var(--text-light);
-    font-size: 0.9rem;
-    font-weight: 500;
+    background: linear-gradient(135deg, var(--light-orange), rgba(255, 107, 53, 0.1));
+    color: var(--primary-orange);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    margin-left: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* Responsive Design for Certificate Categories */
+@media (max-width: 768px) {
+    .categories-section {
+        padding: 60px 0;
+    }
+    
+    .category-card {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .category-title {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .category-title i {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+        margin-right: 10px;
+    }
+    
+    .certificate-list li {
+        padding: 0.75rem 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .certificate-code {
+        margin-left: 0;
+        align-self: flex-end;
+    }
+}
+
+/* Animation for certificate cards */
+.category-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.category-card:nth-child(1) { animation-delay: 0.1s; }
+.category-card:nth-child(2) { animation-delay: 0.2s; }
+.category-card:nth-child(3) { animation-delay: 0.3s; }
+.category-card:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 /* Stats Section */
@@ -412,4 +551,60 @@ body {
 .back-to-top:hover {
     background-color: var(--dark-orange);
     transform: translateY(-3px);
+}
+
+/* Certificate selection buttons */
+.get-certificate-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 500;
+    position: relative;
+    width: 100%;
+}
+
+.get-certificate-btn:hover {
+    color: var(--primary-orange);
+    text-decoration: none;
+    transform: translateX(5px);
+}
+
+.get-certificate-btn:focus {
+    outline: 2px solid var(--primary-orange);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.get-certificate-btn:active {
+    transform: translateX(3px);
+}
+
+/* Add a subtle icon indicator for clickable certificates */
+.get-certificate-btn::before {
+    content: '\f0da';
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    margin-right: 8px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    color: var(--primary-orange);
+    font-size: 0.8em;
+}
+
+.get-certificate-btn:hover::before {
+    opacity: 1;
+    transform: translateX(3px);
+}
+
+/* Required field indicator */
+.form-label span {
+    color: var(--primary-orange);
+    font-weight: bold;
 }
