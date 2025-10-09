@@ -165,10 +165,11 @@ include '../includes/header.php';
                                 <div class="mb-4">
                                     <h6><i class="fas fa-map-marker-alt text-primary me-2"></i>Address</h6>
                                     <p class="mb-0">
-                                        Level 1, Suite 123<br>
-                                        Collins Street<br>
-                                        Melbourne, VIC 3000<br>
-                                        Australia
+                                        <a href="https://maps.google.com/maps?q=Unit+1,+29-31+Memorial+Avenue,+Ingleburn,+NSW+2565,+Australia" target="_blank" class="text-decoration-none">
+                                            Unit 1, 29-31 Memorial Avenue<br>
+                                            Ingleburn, NSW 2565<br>
+                                            Australia
+                                        </a>
                                     </p>
                                 </div>
                                 
@@ -342,7 +343,7 @@ include '../includes/header.php';
         <div class="container">
             <div class="text-center mb-4">
                 <h2>Visit Our Office</h2>
-                <p class="lead">Located in the heart of Melbourne's business district</p>
+                <p class="lead">Located in Ingleburn, Sydney's South-Western region</p>
             </div>
             
             <div class="row justify-content-center">
@@ -353,9 +354,9 @@ include '../includes/header.php';
                             <div class="bg-secondary d-flex align-items-center justify-content-center" style="height: 300px;">
                                 <div class="text-center text-white">
                                     <i class="fas fa-map-marker-alt fa-3x mb-3"></i>
-                                    <h5>Level 1, Suite 123, Collins Street</h5>
-                                    <p>Melbourne, VIC 3000, Australia</p>
-                                    <a href="https://maps.google.com" target="_blank" class="btn btn-light">
+                                    <h5>Unit 1, 29-31 Memorial Avenue</h5>
+                                    <p>Ingleburn, NSW 2565, Australia</p>
+                                    <a href="https://maps.google.com/maps?q=Unit+1,+29-31+Memorial+Avenue,+Ingleburn,+NSW+2565,+Australia" target="_blank" class="btn btn-light">
                                         <i class="fas fa-external-link-alt me-2"></i>View on Google Maps
                                     </a>
                                 </div>
